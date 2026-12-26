@@ -10,4 +10,10 @@ if(q){document.querySelectorAll('iframe').forEach(function(f){f.src='index.html?
 var y=new URLSearchParams(location.search).get('y');
 if(y){document.querySelectorAll('iframe').forEach(function(f){f.addEventListener('load',function(){setTimeout(function(){f.contentWindow.scrollTo(0,+y);},300);});});}
 </script>
+<pre id="out" style="position:fixed;right:8px;top:8px;width:330px;max-height:90vh;overflow:auto;background:#fff;font:11px monospace;padding:6px;white-space:pre-wrap"></pre>
+<script>
+function scan(){var out='';document.querySelectorAll('iframe').forEach(function(f){try{var w=f.contentWindow,doc=w.document,cw=doc.documentElement.clientWidth;out+='['+f.width+'] cw='+cw+' sw='+doc.documentElement.scrollWidth+'\n';
+doc.querySelectorAll('body *').forEach(function(el){var r=el.getBoundingClientRect();if(r.width&&r.right>cw+1){var p=el.parentElement,skip=false;while(p){var s=w.getComputedStyle(p);if(s.overflowX!=='visible'&&p!==doc.body&&p!==doc.documentElement){skip=true;break;}p=p.parentElement;}if(!skip&&w.getComputedStyle(el).position!=='fixed')out+=el.tagName+'.'+(el.className&&el.className.baseVal===undefined?el.className:'')+' r='+Math.round(r.right)+'\n';}});}catch(e){out+=e+'\n';}});document.getElementById('out').textContent=out;}
+setTimeout(scan,4000);
+</script>
 </body></html>
