@@ -36,7 +36,7 @@
     var cards = $$('.card', deck), cap = $('#deckCap'), cur = 0, n = cards.length, timer = null;
     var narrow = window.matchMedia('(max-width: 760px)');
     function layout() {
-      var step = narrow.matches ? 34 : 58;
+      var step = narrow.matches ? 34 : 44;
       cards.forEach(function (c, i) {
         var off = ((i - cur) % n + n) % n; if (off > n / 2) off -= n;
         var a = Math.abs(off);
@@ -44,7 +44,7 @@
         if (off !== 0) t += ' translateY(' + (a * 4) + '%)';
         c.style.transform = t;
         c.style.zIndex = String(10 - a);
-        c.style.opacity = a > 2 ? '0' : (a === 2 ? '.55' : '1');
+        c.style.opacity = a > 2 ? '0' : (a === 2 ? '.4' : '1');
         c.style.filter = a ? 'drop-shadow(0 24px 30px rgba(4,25,15,.35)) brightness(' + (1 - a * 0.12) + ')' : '';
         c.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
       });
