@@ -9,7 +9,16 @@
 
   /* header: solid after the top, mobile menu, active link */
   var top = $('.top'), menu = $('.menu'), list = $('#navlist');
-  function onScroll() { top.classList.toggle('solid', window.scrollY > 24); }
+  var fab = $('#fab'), heroEl = $('#hero'), contactEl = $('#contact');
+  function onScroll() {
+    top.classList.toggle('solid', window.scrollY > 24);
+    if (fab) {
+      var pastHero = window.scrollY > heroEl.offsetHeight - 200;
+      var r = contactEl.getBoundingClientRect();
+      var inContact = r.top < window.innerHeight && r.bottom > 0;
+      fab.classList.toggle('show', pastHero && !inContact);
+    }
+  }
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   function setMenu(open) {
     list.classList.toggle('open', open); top.classList.toggle('menu-open', open);
@@ -207,7 +216,8 @@
   $$('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-copy');
-      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1800); };
+      var lbl = b.querySelector('span') || b;
+      var done = function () { lbl.textContent = 'Copied'; setTimeout(function () { lbl.textContent = 'Copy'; }, 1800); };
       if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () { window.prompt('Copy this email', v); });
       else window.prompt('Copy this email', v);
     });
