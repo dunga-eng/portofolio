@@ -186,6 +186,8 @@
       idx = (i + scenes.length) % scenes.length;
       scenes.forEach(function (s, k) { s.classList.toggle('is-on', k === idx); });
       segBtns.forEach(function (b, k) { b.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
+      var capEl = $('.scene-cap', player), lab = segBtns[idx].nextElementSibling;
+      if (capEl && lab) capEl.textContent = lab.textContent;
       bars.forEach(function (b, k) { b.style.width = k < idx ? '100%' : '0'; });
       elapsed = 0; t0 = performance.now();
     }
