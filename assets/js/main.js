@@ -15,7 +15,7 @@
     if (fab) {
       var pastHero = window.scrollY > heroEl.offsetHeight - 200;
       var r = contactEl.getBoundingClientRect();
-      var inContact = r.top < window.innerHeight && r.bottom > 0;
+      var inContact = r.top < window.innerHeight;
       fab.classList.toggle('show', pastHero && !inContact);
     }
   }
@@ -44,8 +44,9 @@
   if (deck) {
     var cards = $$('.card', deck), cap = $('#deckCap'), cur = 0, n = cards.length, timer = null;
     var narrow = window.matchMedia('(max-width: 760px)');
+    var mid = window.matchMedia('(min-width: 1021px) and (max-width: 1320px)');
     function layout() {
-      var step = narrow.matches ? 34 : 44;
+      var step = narrow.matches || mid.matches ? 34 : 44;
       cards.forEach(function (c, i) {
         var off = ((i - cur) % n + n) % n; if (off > n / 2) off -= n;
         var a = Math.abs(off);
@@ -53,7 +54,7 @@
         if (off !== 0) t += ' translateY(' + (a * 4) + '%)';
         c.style.transform = t;
         c.style.zIndex = String(10 - a);
-        c.style.opacity = a > 2 ? '0' : (a === 2 ? '.4' : '1');
+        c.style.opacity = a > 2 || (a === 2 && mid.matches) ? '0' : (a === 2 ? '.4' : '1');
         c.style.filter = a ? 'drop-shadow(0 24px 30px rgba(4,25,15,.35)) brightness(' + (1 - a * 0.12) + ')' : '';
         c.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
       });
@@ -80,7 +81,7 @@
     });
     deck.addEventListener('mouseenter', stop); deck.addEventListener('mouseleave', start);
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    narrow.addEventListener ? narrow.addEventListener('change', layout) : narrow.addListener(layout);
+    [narrow, mid].forEach(function (q) { q.addEventListener ? q.addEventListener('change', layout) : q.addListener(layout); });
     layout(); setTimeout(start, 1200);
   }
 

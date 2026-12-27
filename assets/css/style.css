@@ -59,6 +59,7 @@ p{margin:0 0 1em}
 .hero::before{content:"";position:absolute;width:min(78vw,1040px);aspect-ratio:1;border-radius:50%;background:var(--sig);right:max(-26vw,-360px);top:50%;transform:translateY(-44%) scale(.6);opacity:0;transition:transform 1.1s var(--ease),opacity .6s}
 .hero::after{content:"";position:absolute;width:min(78vw,1040px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.12);right:max(-26vw,-360px);top:50%;transform:translate(-9%,-50%)}
 .ready .hero::before{transform:translateY(-44%) scale(1);opacity:1}
+.hero-copy{position:relative;z-index:2}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:32px;min-height:min(calc(100vh - var(--head) - 74px),820px);padding-top:40px;padding-bottom:56px}
 .hello{display:flex;align-items:center;gap:10px;margin:0 0 26px;font-weight:600;color:var(--sig-soft)}
 .hello img{width:28px;height:28px;border-radius:50%;background:#fff}
@@ -260,10 +261,10 @@ dialog::backdrop{background:rgba(4,22,13,.78);backdrop-filter:blur(4px);-webkit-
 .ch-wa:hover{background:rgba(37,211,102,.22);border-color:rgba(37,211,102,.7)}
 .ch-txt{display:flex;flex-direction:column;min-width:0}
 .ch-label{font-size:14px;color:#A9C4B2;line-height:1.3}
-.ch-val{font-weight:600;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
-.ch-mail-row{position:relative;order:1;grid-column:1/-1}
-.ch-mail-row .channel{padding-right:96px}
-.copy{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:var(--forest);font-size:14px;font-weight:600;color:#fff}
+.ch-val{font-weight:600;font-size:17px;line-height:1.3;overflow-wrap:break-word}
+.ch-mail-row{position:relative}
+.ch-mail-row .channel{align-items:flex-start;padding-bottom:62px}
+.copy{position:absolute;left:78px;bottom:12px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:var(--forest);font-size:14px;font-weight:600;color:#fff}
 .copy .ic{width:16px;height:16px}
 .copy:hover{border-color:#fff}
 .based{display:flex;align-items:center;gap:8px;margin:22px 0 0;color:#CFE0D5;font-weight:500}
@@ -357,8 +358,7 @@ body:has(dialog[open]) .fab{opacity:0;pointer-events:none}
   .deck{width:min(240px,64vw)}
   .ch-val{font-size:16px}
   .channel{padding:12px 14px;gap:12px}
-  .ch-mail-row .channel{padding-right:14px;padding-bottom:58px}
-  .copy{top:auto;bottom:12px;transform:none;left:72px;right:auto}
+  .copy{left:72px}
   .qr{width:100%;max-width:260px}
   .segs{gap:6px}
   .segs span{display:none}
