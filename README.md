@@ -1,6 +1,6 @@
 # DungaTech portfolio
 
-Portfolio website of Fidelisi M. Faustini (DungaTech): campaign posters, social media, print, shop banners, logos and animated video ads.
+Portfolio website of Fidelisi M. Faustini (DungaTech): campaign posters, social media, print, shop banners, logos, animated video ads and mobile app UI.
 
 Live site: https://dunga-eng.github.io/portofolio/
 
